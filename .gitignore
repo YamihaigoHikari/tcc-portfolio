@@ -1,0 +1,15 @@
+# Local dependencies and temporary outputs
+node_modules/
+.qa/
+.openai/
+dist/
+*.zip
+*.log
+
+# Local environment and machine files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+Desktop.ini

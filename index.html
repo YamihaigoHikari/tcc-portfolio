@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111210">
+  <meta name="description" content="The Creative Corridor Production — a full-service production and marketing company in Caloocan, Philippines. Photography, film, design, events, and marketing.">
+  <title>The Creative Corridor Production — Production & Marketing</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Soft ambient light is decorative and stops moving for reduced-motion users. -->
+  <div class="ambient-light" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Brand and responsive navigation. The supplied white SVG suits the dark background. -->
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="TCC home"><img class="brand-logo" src="assets/logo.svg" width="36" height="42" alt="" aria-hidden="true"><span class="brand-name">THE CREATIVE<br>CORRIDOR PRODUCTION</span></a>
+    <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu <span class="menu-lines" aria-hidden="true"></span></button>
+    <nav id="navigation" aria-label="Main navigation"><a href="#about">The studio</a><a href="#services">What we do</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main">
+    <!-- Brand-led hero: original logo artwork with a tighter SVG viewBox.
+         Desktop pairs the editorial heading with the mark; mobile gives each its own row. -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div><div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <div class="hero-copy">
+          <div class="eyebrow hero-eyebrow"><span class="gold-rule"></span> INDEPENDENT MINDS. SHARED VISION.</div>
+          <h1 id="hero-title" class="focus-reveal">THE CREATIVE<br>CORRIDOR<span class="title-period">.</span></h1>
+          <p class="hero-discipline">PRODUCTION &amp; MARKETING</p>
+          <p class="hero-intro">Good stories deserve to be<br> <em>seen. Heard. Felt.</em></p>
+          <a class="button button-gold hero-cta" href="#work">View our work <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="hero-identity" aria-label="The Creative Corridor Production brand mark">
+          <div class="identity-art">
+            <span class="frame-corner corner-tl" aria-hidden="true"></span><span class="frame-corner corner-tr" aria-hidden="true"></span>
+            <img src="assets/logo.svg" width="186" height="219" alt="TCC emblem, with a corridor leading into the initials" fetchpriority="high">
+            <span class="frame-corner corner-bl" aria-hidden="true"></span><span class="frame-corner corner-br" aria-hidden="true"></span>
+          </div>
+          <figcaption><span class="identity-name">THE CREATIVE CORRIDOR</span><span class="identity-type">PRODUCTION</span></figcaption>
+        </figure>
+      </div>
+      <div class="hero-foot wrap"><span><span class="hero-location">CALOOCAN, PHILIPPINES</span><span class="hero-reach"><span class="sep">/</span> CREATING BEYOND BORDERS</span></span><a href="#about">EXPLORE THE STUDIO <span aria-hidden="true">↓</span></a></div>
+      <span class="hero-image-note">BACKGROUND / REFERENCE IMAGE</span>
+    </section>
+    <div class="discipline-strip" aria-label="Our disciplines"><span>IDEAS INTO IMPACT.</span><span>PRODUCTION</span><i aria-hidden="true">✳</i><span>DESIGN</span><i aria-hidden="true">✳</i><span>MARKETING</span><i aria-hidden="true">✳</i><span>STORIES THAT STAY.</span></div>
+    <!-- About: use real company information; no invented statistics or client logos. -->
+    <section class="about section wrap" id="about" aria-labelledby="about-title">
+      <div class="section-label reveal"><span>01 / THE STUDIO</span><span class="little-cross" aria-hidden="true">+</span></div>
+      <div class="about-main reveal"><h2 id="about-title" class="focus-reveal">A DIFFERENT<br>WAY OF <span class="muted-heading">SEEING.</span></h2><div class="about-copy"><p class="lead">We connect creative vision<br>with real-world impact.</p><p>We're The Creative Corridor Production — a full-service creative production house based in Caloocan, Philippines. We bring photography, film, design, and marketing together under one roof.</p><p>From the first spark of an idea to the final frame, we work with brands, people, and businesses to create work with purpose. Thoughtfully planned. Carefully crafted. Made to connect.</p><a class="text-link" href="#contact">Meet your next creative partner <span aria-hidden="true">↗</span></a></div></div>
+      <div class="about-bottom reveal"><span class="brand-outline" aria-hidden="true">tcc.</span><span>ONE CREATIVE CORRIDOR.<br>ENDLESS POSSIBILITIES.</span><span class="location-tag">BASED IN THE PHILIPPINES.<br>OPEN TO YOUR NEXT BIG IDEA.</span></div>
+    </section>
+    <!-- Services: all panels remain readable without JavaScript. With JS,
+         numbered tabs switch disciplines and support arrow keys, Home, and End. -->
+    <section class="services section" id="services" aria-labelledby="services-title"><div class="wrap">
+      <div class="section-label reveal"><span>02 / WHAT WE DO</span><span>TEN DISCIPLINES. ONE CREATIVE CORRIDOR.</span></div>
+      <div class="section-heading reveal"><h2 id="services-title" class="focus-reveal">FROM THE IDEA.<br><span class="muted-heading">TO THE FINAL FRAME.</span></h2><p>Explore the craft behind each service.<br>Find the right fit for your next project.</p></div>
+      <div class="service-browser">
+        <div class="service-navigation"><div class="service-tabs-heading"><p class="service-tabs-hint">CHOOSE A DISCIPLINE <span>SWIPE TO EXPLORE</span></p><div class="service-stepper"><span id="service-count" aria-hidden="true">01 / 10</span><button type="button" class="service-prev" aria-label="Previous service">←</button><button type="button" class="service-next" aria-label="Next service">→</button></div></div><div class="service-tabs" role="tablist" aria-label="Creative services" aria-orientation="vertical">
+          <button class="service-tab" type="button" role="tab" id="tab-photography" aria-controls="service-photography" aria-selected="true" tabindex="0"><span class="tab-number">01</span><span class="tab-name">Photography</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-videography" aria-controls="service-videography" aria-selected="false" tabindex="-1"><span class="tab-number">02</span><span class="tab-name">Videography</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-creative-direction" aria-controls="service-creative-direction" aria-selected="false" tabindex="-1"><span class="tab-number">03</span><span class="tab-name">Creative Direction</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-advertisement" aria-controls="service-advertisement" aria-selected="false" tabindex="-1"><span class="tab-number">04</span><span class="tab-name">Advertisement</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-graphic-design" aria-controls="service-graphic-design" aria-selected="false" tabindex="-1"><span class="tab-number">05</span><span class="tab-name">Graphic Design</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-marketing" aria-controls="service-marketing" aria-selected="false" tabindex="-1"><span class="tab-number">06</span><span class="tab-name">Marketing</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-event-coverage" aria-controls="service-event-coverage" aria-selected="false" tabindex="-1"><span class="tab-number">07</span><span class="tab-name">Event Coverage</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-event-hosting" aria-controls="service-event-hosting" aria-selected="false" tabindex="-1"><span class="tab-number">08</span><span class="tab-name">Event Hosting</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-film-cinematography" aria-controls="service-film-cinematography" aria-selected="false" tabindex="-1"><span class="tab-number">09</span><span class="tab-name">Film & Cinematography</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          <button class="service-tab" type="button" role="tab" id="tab-equipment-rental" aria-controls="service-equipment-rental" aria-selected="false" tabindex="-1"><span class="tab-number">10</span><span class="tab-name">Equipment Rental</span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+        </div></div>
+        <div class="service-panels">
+          <section class="service-panel" id="service-photography" role="tabpanel" aria-labelledby="tab-photography" tabindex="0">
+            <div class="service-panel-meta"><span>01 / STILLS / PORTRAITS / PRODUCT</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>MAKE THE MOMENT LAST.</h3><p class="service-description">Portraits with personality. Products with presence. We shape the light, composition, and visual direction around the story you want to tell.</p>
+            <ul class="service-scope" aria-label="Photography capabilities"><li>Portrait & editorial</li><li>Product photography</li><li>Brand imagery</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/editorial.jpg" width="640" height="480" loading="lazy" alt="Editorial portrait used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Portrait direction</figcaption></figure><figure><div class="service-frame"><img src="assets/product.jpg" width="640" height="480" loading="lazy" alt="Product photograph used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Product direction</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Photography">Let’s talk photography <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-videography" role="tabpanel" aria-labelledby="tab-videography" tabindex="0">
+            <div class="service-panel-meta"><span>02 / SHORT FORM / LONG FORM</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>STORIES IN MOTION.</h3><p class="service-description">From a concise social cut to a longer brand story, we bring a clear visual direction to your video. Let’s build a film around your audience, platform, and purpose.</p>
+            <ul class="service-scope" aria-label="Videography capabilities"><li>Brand videos</li><li>Social content</li><li>Story-driven edits</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/hero.jpg" width="640" height="480" loading="lazy" alt="Camera setup used as a production reference"><span>REFERENCE ONLY</span></div><figcaption>Production reference</figcaption></figure><figure><div class="service-frame"><img src="assets/event.jpg" width="640" height="480" loading="lazy" alt="Live crowd used as an event reference"><span>REFERENCE ONLY</span></div><figcaption>Atmosphere reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Videography">Let’s talk videography <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-creative-direction" role="tabpanel" aria-labelledby="tab-creative-direction" tabindex="0">
+            <div class="service-panel-meta"><span>03 / CONCEPT / ART DIRECTION</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>ONE CLEAR POINT OF VIEW.</h3><p class="service-description">A strong idea gives every creative decision a direction. We bring the concept, visual language, and production approach together so the finished work feels cohesive.</p>
+            <ul class="service-scope" aria-label="Creative Direction capabilities"><li>Concept development</li><li>Visual direction</li><li>Production planning</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/editorial.jpg" width="640" height="480" loading="lazy" alt="Editorial portrait used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Editorial reference</figcaption></figure><figure><div class="service-frame"><img src="assets/product.jpg" width="640" height="480" loading="lazy" alt="Product photograph used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Art direction reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Creative Direction">Let’s talk creative direction <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-advertisement" role="tabpanel" aria-labelledby="tab-advertisement" tabindex="0">
+            <div class="service-panel-meta"><span>04 / BRAND / PRODUCT CAMPAIGNS</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>GIVE THEM A REASON.</h3><p class="service-description">Show what makes your brand matter. We develop campaign visuals that connect the product, the message, and the people you want to reach.</p>
+            <ul class="service-scope" aria-label="Advertisement capabilities"><li>Campaign concepts</li><li>Product creative</li><li>Digital advertisements</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/product.jpg" width="640" height="480" loading="lazy" alt="Product photograph used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Campaign reference</figcaption></figure><figure><div class="service-frame"><img src="assets/editorial.jpg" width="640" height="480" loading="lazy" alt="Editorial portrait used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Lifestyle reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Advertisement">Let’s talk advertisement <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-graphic-design" role="tabpanel" aria-labelledby="tab-graphic-design" tabindex="0">
+            <div class="service-panel-meta"><span>05 / PRINT / DIGITAL / IDENTITY</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>DESIGN WITH INTENTION.</h3><p class="service-description">A visual identity should hold together wherever it appears. We turn ideas into considered layouts and graphic assets for your brand, campaign, or event.</p>
+            <ul class="service-scope" aria-label="Graphic Design capabilities"><li>Brand visuals</li><li>Social graphics</li><li>Print collateral</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/product.jpg" width="640" height="480" loading="lazy" alt="Product photograph used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Visual mood reference</figcaption></figure><figure><div class="service-frame"><img src="assets/editorial.jpg" width="640" height="480" loading="lazy" alt="Editorial portrait used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Editorial mood reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Graphic Design">Let’s talk graphic design <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-marketing" role="tabpanel" aria-labelledby="tab-marketing" tabindex="0">
+            <div class="service-panel-meta"><span>06 / STRATEGY / CONTENT / CAMPAIGNS</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>CREATIVITY WITH A PURPOSE.</h3><p class="service-description">Connect the creative work to what your business needs. We help shape a focused message and content direction around your audience and goals.</p>
+            <ul class="service-scope" aria-label="Marketing capabilities"><li>Content direction</li><li>Campaign planning</li><li>Brand communication</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/product.jpg" width="640" height="480" loading="lazy" alt="Product photograph used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Brand content reference</figcaption></figure><figure><div class="service-frame"><img src="assets/event.jpg" width="640" height="480" loading="lazy" alt="Live crowd used as an event reference"><span>REFERENCE ONLY</span></div><figcaption>Audience reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Marketing">Let’s talk marketing <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-event-coverage" role="tabpanel" aria-labelledby="tab-event-coverage" tabindex="0">
+            <div class="service-panel-meta"><span>07 / PEOPLE / MOMENTS / ATMOSPHERE</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>BE THERE. KEEP THE STORY.</h3><p class="service-description">From the moments everyone sees to the details they miss, we capture the atmosphere and people that make an event worth remembering.</p>
+            <ul class="service-scope" aria-label="Event Coverage capabilities"><li>Event photography</li><li>Event video</li><li>Highlights & recaps</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/event.jpg" width="640" height="480" loading="lazy" alt="Live crowd used as an event reference"><span>REFERENCE ONLY</span></div><figcaption>Live event reference</figcaption></figure><figure><div class="service-frame"><img src="assets/hero.jpg" width="640" height="480" loading="lazy" alt="Camera setup used as a production reference"><span>REFERENCE ONLY</span></div><figcaption>Coverage reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Event Coverage">Let’s talk event coverage <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-event-hosting" role="tabpanel" aria-labelledby="tab-event-hosting" tabindex="0">
+            <div class="service-panel-meta"><span>08 / PRESENCE / ENERGY / CONNECTION</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>KEEP THE ROOM CONNECTED.</h3><p class="service-description">The right presence brings an event together. We work with your programme and audience to shape an engaging, well-paced hosting experience.</p>
+            <ul class="service-scope" aria-label="Event Hosting capabilities"><li>Programme coordination</li><li>Audience engagement</li><li>On-stage hosting</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/event.jpg" width="640" height="480" loading="lazy" alt="Live crowd used as an event reference"><span>REFERENCE ONLY</span></div><figcaption>Event atmosphere reference</figcaption></figure><figure><div class="service-frame"><img src="assets/hero.jpg" width="640" height="480" loading="lazy" alt="Camera setup used as a production reference"><span>REFERENCE ONLY</span></div><figcaption>Production reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Event Hosting">Let’s talk event hosting <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-film-cinematography" role="tabpanel" aria-labelledby="tab-film-cinematography" tabindex="0">
+            <div class="service-panel-meta"><span>09 / LIGHT / MOVEMENT / STORY</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>EVERY FRAME HAS A PURPOSE.</h3><p class="service-description">We approach film through light, movement, and emotion. From a visual treatment to a carefully considered frame, the story guides how we shoot.</p>
+            <ul class="service-scope" aria-label="Film & Cinematography capabilities"><li>Visual storytelling</li><li>Cinematography</li><li>Film production</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/hero.jpg" width="640" height="480" loading="lazy" alt="Camera setup used as a production reference"><span>REFERENCE ONLY</span></div><figcaption>On-set reference</figcaption></figure><figure><div class="service-frame"><img src="assets/editorial.jpg" width="640" height="480" loading="lazy" alt="Editorial portrait used as a visual reference"><span>REFERENCE ONLY</span></div><figcaption>Lighting reference</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Film and Cinematography">Let’s talk film & cinematography <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="service-panel" id="service-equipment-rental" role="tabpanel" aria-labelledby="tab-equipment-rental" tabindex="0">
+            <div class="service-panel-meta"><span>10 / TOOLS / SETUP / PRODUCTION</span><span class="panel-monogram" aria-hidden="true">tcc.</span></div>
+            <h3>BUILD YOUR NEXT SETUP.</h3><p class="service-description">Tell us what you’re creating and the dates you have in mind. We’ll discuss a suitable equipment setup and confirm availability for your production.</p>
+            <ul class="service-scope" aria-label="Equipment Rental capabilities"><li>Production equipment</li><li>Setup planning</li><li>Availability on request</li></ul>
+            <div class="service-showcase"><figure><div class="service-frame"><img src="assets/hero.jpg" width="640" height="480" loading="lazy" alt="Camera setup used as a production reference"><span>REFERENCE ONLY</span></div><figcaption>Equipment reference</figcaption></figure><figure><div class="service-frame"><img src="assets/event.jpg" width="640" height="480" loading="lazy" alt="Live crowd used as an event reference"><span>REFERENCE ONLY</span></div><figcaption>Production context</figcaption></figure></div>
+            <p class="showcase-note">Illustrative imagery. TCC project showcase coming soon.</p>
+            <a class="text-link service-inquire" href="#contact" data-service="Equipment Rental">Let’s talk equipment rental <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </div>
+    </div></section>
+    <!-- Portfolio: all imagery is placeholder material. Replace images and descriptions together. -->
+    <section class="work section wrap" id="work" aria-labelledby="work-title"><div class="section-label reveal"><span>03 / THE WORK</span><span>A LOOK THROUGH OUR LENS.</span></div><div class="section-heading reveal"><h2 id="work-title" class="focus-reveal">SELECTED <span class="muted-heading">FRAMES.</span></h2><p class="sample-note">A visual preview of what’s possible.<br>All projects below are illustrative placeholders.</p></div>
+      <div class="work-grid">
+        <button class="work-card work-wide reveal" type="button" data-project="0" aria-label="View In the frame, editorial photography placeholder"><span class="work-image"><img src="assets/editorial.jpg" width="1200" height="900" loading="lazy" alt="Editorial portrait reference"><span class="image-label">PLACEHOLDER / EDITORIAL</span><span class="view-project" aria-hidden="true">↗</span></span><span class="work-caption"><span><strong>In the frame</strong><small>PHOTOGRAPHY · CREATIVE DIRECTION</small></span><span class="work-index">01</span></span></button>
+        <button class="work-card reveal" type="button" data-project="1" aria-label="View The finer details, brand campaign placeholder"><span class="work-image"><img src="assets/product.jpg" width="900" height="1100" loading="lazy" alt="Product photography reference"><span class="image-label">PLACEHOLDER / BRAND</span><span class="view-project" aria-hidden="true">↗</span></span><span class="work-caption"><span><strong>The finer details</strong><small>ADVERTISEMENT · ART DIRECTION</small></span><span class="work-index">02</span></span></button>
+        <button class="work-card reveal" type="button" data-project="2" aria-label="View After the lights, event coverage placeholder"><span class="work-image"><img src="assets/event.jpg" width="1000" height="800" loading="lazy" alt="Live concert reference"><span class="image-label">PLACEHOLDER / LIVE</span><span class="view-project" aria-hidden="true">↗</span></span><span class="work-caption"><span><strong>After the lights</strong><small>EVENT COVERAGE · VIDEOGRAPHY</small></span><span class="work-index">03</span></span></button>
+        <button class="work-card work-wide reveal" type="button" data-project="3" aria-label="View Behind the story, film production placeholder"><span class="work-image"><img src="assets/hero.jpg" width="1200" height="800" loading="lazy" alt="Behind-the-scenes film production reference"><span class="image-label">PLACEHOLDER / FILM</span><span class="view-project" aria-hidden="true">↗</span></span><span class="work-caption"><span><strong>Behind the story</strong><small>FILM · CINEMATOGRAPHY</small></span><span class="work-index">04</span></span></button>
+      </div>
+      <div class="work-end reveal"><span>YOUR STORY COULD BE NEXT.</span><a class="text-link" href="#contact">Let’s make something worth seeing <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <!-- Testimonials are explicitly sample copy until approved client reviews are supplied. -->
+    <section class="testimonials section" id="reviews" aria-labelledby="reviews-title"><div class="wrap"><div class="section-label reveal"><span>04 / WORDS THAT MATTER</span><span>SAMPLE REVIEWS</span></div><div class="section-heading reveal"><h2 id="reviews-title" class="focus-reveal">GOOD WORK.<br><span class="muted-heading">BETTER CONNECTIONS.</span></h2><p>Great projects start with trust.<br>Sample copy for future client stories.</p></div><div class="reviews-grid">
+      <figure class="review reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>They understood the vision and brought a fresh perspective to every detail. The result felt unmistakably us.</blockquote><figcaption><span class="review-avatar" aria-hidden="true">01</span><span>Brand collaboration<small>SAMPLE TESTIMONIAL · NOT A CLIENT REVIEW</small></span></figcaption></figure>
+      <figure class="review reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>From planning to the final delivery, the whole process felt considered. A creative team you’d want in your corner.</blockquote><figcaption><span class="review-avatar" aria-hidden="true">02</span><span>Production partnership<small>SAMPLE TESTIMONIAL · NOT A CLIENT REVIEW</small></span></figcaption></figure>
+    </div></div></section>
+    <!-- Contact: client-side validation and an honest email-draft handoff; no pretend submission. -->
+    <section class="contact section wrap" id="contact" aria-labelledby="contact-title"><div class="section-label reveal"><span>05 / YOUR NEXT CHAPTER</span><span>IT STARTS WITH A CONVERSATION.</span></div><h2 class="contact-title reveal" id="contact-title">LET’S MAKE<br><span>SOMETHING MATTER.</span><span class="contact-arrow" aria-hidden="true">↗</span></h2><div class="contact-grid">
+      <div class="contact-details contact-details-glass reveal"><p class="lead">An idea. A brief. A possibility.<br>We'd love to hear it.</p><a class="email-link" href="mailto:thecreativecorridor2@gmail.com">thecreativecorridor2@gmail.com</a><a class="phone-link" href="tel:+639569930767">0956 993 0767</a><div class="address"><span class="detail-label">FIND THE CORRIDOR</span><address>Bernabe Heights, Miramonte Park Subdivision,<br>Brgy. 180, Caloocan, Philippines, 1427</address><a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Bernabe+Heights+Miramonte+Park+Caloocan+Philippines" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a></div><div class="contact-socials"><span class="detail-label">STAY IN THE LOOP</span><a href="https://www.instagram.com/sencheemo/" target="_blank" rel="noopener noreferrer">Instagram / @sencheemo ↗</a><a href="https://www.instagram.com/josh_dvla/" target="_blank" rel="noopener noreferrer">Instagram / @josh_dvla ↗</a><span class="pending-socials">Facebook · TikTok · Messenger<small>Official links coming soon</small></span></div></div>
+      <form id="contact-form" class="contact-form reveal"><div class="form-row"><div class="field"><label for="name">Your name <span>*</span></label><input id="name" name="name" autocomplete="name" placeholder="What should we call you?" required maxlength="100"></div><div class="field"><label for="email">Email address <span>*</span></label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></div></div><div class="field"><label for="service">What do you have in mind?</label><select id="service" name="service"><option value="A creative project">Select a service</option><option>Photography</option><option>Videography</option><option>Creative Direction</option><option>Advertisement</option><option>Graphic Design</option><option>Marketing</option><option>Event Coverage</option><option>Event Hosting</option><option>Film and Cinematography</option><option>Equipment Rental</option><option>A little bit of everything</option></select></div><div class="field"><label for="message">Tell us about your project <span>*</span></label><textarea id="message" name="message" rows="4" placeholder="The idea, the ambition, the details…" required maxlength="4000"></textarea></div><div class="form-bottom"><p>This opens a draft in your email app.<br>You can review it before sending.</p><button class="button button-gold" type="submit">Prepare email <span aria-hidden="true">↗</span></button></div><a id="email-draft" class="text-link email-draft" hidden>Open email draft <span aria-hidden="true">↗</span></a><p class="form-status" id="form-status" role="status" aria-live="polite"></p><noscript><p>JavaScript is required to prepare a draft. You can also <a href="mailto:thecreativecorridor2@gmail.com">email us directly</a>.</p></noscript></form>
+    </div></section>
+  </main>
+  <!-- Footer: the year updates automatically. -->
+  <footer class="site-footer wrap"><div class="footer-top"><a class="brand" href="#home" aria-label="TCC back to top"><img class="brand-logo footer-brand-logo" src="assets/logo.svg" width="44" height="52" alt="" aria-hidden="true"><span class="brand-name">THE CREATIVE<br>CORRIDOR PRODUCTION</span></a><p>YOUR VISION. OUR CORRIDOR.</p><a class="back-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><span>© <span id="year">2026</span> The Creative Corridor Production. All rights reserved.</span><div><a href="https://www.instagram.com/sencheemo/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="mailto:thecreativecorridor2@gmail.com">Email ↗</a><span>MADE WITH INTENTION.</span></div></div></footer>
+  <!-- Native dialog gives gallery previews built-in focus containment and Escape-to-close. -->
+  <dialog id="project-dialog" aria-labelledby="project-title"><button class="dialog-close" type="button" aria-label="Close project preview">Close <span aria-hidden="true">×</span></button><img id="project-image" alt=""><div class="dialog-copy"><span class="eyebrow">ILLUSTRATIVE PROJECT · PLACEHOLDER</span><h2 id="project-title"></h2><p id="project-description"></p><a class="text-link" href="#contact">Create a project like this <span aria-hidden="true">↗</span></a></div></dialog>
+</body>
+</html>
