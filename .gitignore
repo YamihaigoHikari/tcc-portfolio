@@ -13,3 +13,9 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Raw client source media (optimized WebP copies live in assets/media/)
+assets/Graphics/
+assets/Photo_Corporate/
+assets/Photos_Events coverage/
+assets/White Balck Simple Camera Promotion Instagram Ad/
