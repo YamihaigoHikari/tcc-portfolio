@@ -680,14 +680,18 @@ html.has-js .hero-stagger {
 }
 [data-theme="light"] .about-bottom { background: var(--surface); }
 .brand-outline {
-  font-family: var(--display);
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 0.9;
-  text-transform: uppercase;
-  color: var(--text);
+  font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif;
+  font-size: 68px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: transparent;
+  -webkit-text-stroke: 1.15px var(--muted);
+  padding-right: 4px;
   flex-shrink: 0;
+}
+[data-theme="light"] .brand-outline {
+  -webkit-text-stroke: 1.25px rgba(154, 114, 38, 0.72);
 }
 .about-bottom > span:not(.brand-outline) {
   font-size: 11px;
@@ -866,14 +870,14 @@ html.has-js .hero-stagger {
   color: var(--gold);
 }
 .panel-monogram {
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 0.9;
-  text-transform: uppercase;
   color: var(--muted);
-  opacity: 0.7;
+  opacity: 0.48;
+  padding-right: 4px;
 }
 .service-panel h3 {
   font-family: var(--display);
@@ -1945,7 +1949,7 @@ dialog.is-vertical-video .dialog-video iframe {
   .lead { font-size: 15.5px; }
   .about-copy > p:not(.lead) { font-size: 14px; }
   .about-bottom { margin-top: 40px; padding: 16px 18px; gap: 18px; }
-  .brand-outline { font-size: 44px; }
+  .brand-outline { font-size: 52px; -webkit-text-stroke-width: 1px; }
   .location-tag { display: none; }
 
   /* Services mobile: clean scrollable pill strip with NO visible scrollbar */
