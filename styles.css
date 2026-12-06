@@ -92,10 +92,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  overflow-anchor: none;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
+}
+html:not(.has-js) {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -1113,10 +1116,11 @@ html.has-js .hero-stagger {
   border-radius: 0;
 }
 
-/* No-JS fallback */
-.service-browser:not(.is-ready) { grid-template-columns: 1fr; }
-.service-browser:not(.is-ready) .service-navigation { display: none; }
-.service-browser:not(.is-ready) .service-panel { min-height: 0; margin-bottom: 24px; }
+/* Pre-JS & No-JS fallbacks */
+html.has-js .service-browser:not(.is-ready) .service-panel:not(:first-of-type) { display: none; }
+html:not(.has-js) .service-browser:not(.is-ready) { grid-template-columns: 1fr; }
+html:not(.has-js) .service-browser:not(.is-ready) .service-navigation { display: none; }
+html:not(.has-js) .service-browser:not(.is-ready) .service-panel { min-height: 0; margin-bottom: 24px; }
 
 /* ---------------------------------------------------------------------------
    03 / Proven Impact — Bento Campaign Analytics

@@ -3,6 +3,132 @@ document.documentElement.classList.add('has-js');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const phoneLayout = window.matchMedia('(max-width: 760px)');
 
+// Smooth in-page navigation without appending #hash fragments to the URL bar
+let activeScrollRaf = 0;
+let stopActiveScroll = null;
+
+function cancelActiveScroll() {
+  if (activeScrollRaf) {
+    cancelAnimationFrame(activeScrollRaf);
+    activeScrollRaf = 0;
+  }
+  if (stopActiveScroll) {
+    stopActiveScroll();
+    stopActiveScroll = null;
+  }
+}
+
+function smoothScrollTo(targetTop) {
+  cancelActiveScroll();
+  const maxTop = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const clampedTop = Math.min(Math.max(0, targetTop), maxTop);
+  const startY = window.scrollY || window.pageYOffset;
+  const delta = clampedTop - startY;
+
+  if (motion.matches || Math.abs(delta) < 2) {
+    window.scrollTo({ top: clampedTop, behavior: 'instant' });
+    return;
+  }
+
+  const duration = Math.min(620, Math.max(260, Math.round(Math.abs(delta) * 0.14)));
+  const startTime = performance.now();
+  const cancelEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  const onUserInput = () => cancelActiveScroll();
+
+  cancelEvents.forEach(evt => window.addEventListener(evt, onUserInput, { passive: true }));
+  stopActiveScroll = () => {
+    cancelEvents.forEach(evt => window.removeEventListener(evt, onUserInput));
+  };
+
+  function step(now) {
+    const elapsed = Math.min(1, Math.max(0, (now - startTime) / duration));
+    const eased = 1 - Math.pow(1 - elapsed, 3);
+    window.scrollTo({ top: Math.round(startY + delta * eased), behavior: 'instant' });
+    if (elapsed < 1 && activeScrollRaf) {
+      activeScrollRaf = requestAnimationFrame(step);
+    } else {
+      cancelActiveScroll();
+    }
+  }
+
+  activeScrollRaf = requestAnimationFrame(step);
+}
+
+function scrollToSection(target, behavior) {
+  const headerEl = document.querySelector('.site-header');
+  const clearance = headerEl ? Math.ceil(headerEl.getBoundingClientRect().bottom) + 20 : 96;
+  const top = target.id === 'home'
+    ? 0
+    : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - clearance));
+
+  if (behavior === 'instant' || motion.matches) {
+    cancelActiveScroll();
+    window.scrollTo({ top, behavior: 'instant' });
+    return;
+  }
+  smoothScrollTo(top);
+}
+
+// Keep fresh page loads anchored at the top unless a deliberate non-home #hash is targeted
+let userInteracted = false;
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(evt => {
+  window.addEventListener(evt, () => { userInteracted = true; }, { once: true, passive: true });
+});
+function enforceInitialScroll() {
+  if (userInteracted) return;
+  if (!location.hash || location.hash === '#home') {
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
+  } else if (!location.hash.startsWith('#service-')) {
+    try {
+      const target = document.querySelector(location.hash);
+      if (target) scrollToSection(target, 'instant');
+    } catch {}
+  }
+}
+enforceInitialScroll();
+window.addEventListener('load', enforceInitialScroll, { once: true });
+window.addEventListener('pageshow', enforceInitialScroll);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (!userInteracted) enforceInitialScroll();
+  });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  const href = link.getAttribute('href');
+  if (!href || href === '#' || link.classList.contains('skip-link')) return;
+  link.addEventListener('click', event => {
+    let target = null;
+    try { target = document.querySelector(href); } catch {}
+    if (!target) return;
+    event.preventDefault();
+    userInteracted = true;
+
+    const modal = document.querySelector('#project-dialog');
+    if (modal && modal.open && link.closest('#project-dialog')) {
+      if (modal.dataset.service) {
+        const select = document.querySelector('#service');
+        if (select) {
+          select.value = modal.dataset.service;
+          select.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      }
+      document.body.classList.remove('dialog-open');
+      modal.close();
+    }
+
+    if (link.closest('#navigation') && typeof closeMenu === 'function') {
+      closeMenu();
+    }
+
+    if (location.hash) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    }
+    const behavior = motion.matches ? 'instant' : 'smooth';
+    scrollToSection(target, behavior);
+  });
+});
+
 // ---------------------------------------------------------------------------
 // Theme toggle (dark darkroom <-> warm gallery light mode)
 // ---------------------------------------------------------------------------
@@ -151,8 +277,6 @@ function selectService(index, { focus = false, history = false, animate = false 
     if (tab.left < list.left) tabList.scrollLeft += tab.left - list.left - 8;
     else if (tab.right > list.right) tabList.scrollLeft += tab.right - list.right + 8;
   }
-  const hash = '#' + selected.getAttribute('aria-controls');
-  if (history && location.hash !== hash) window.history.pushState(null, '', hash);
 }
 
 serviceTabs.forEach((tab, index) => {
@@ -757,7 +881,8 @@ document.querySelector('#project-cta').addEventListener('click', () => {
     select.value = dialog.dataset.service;
     select.dispatchEvent(new Event('input', { bubbles: true }));
   }
-  dialog.close();
+  document.body.classList.remove('dialog-open');
+  if (dialog.open) dialog.close();
   document.querySelector('#name').focus({ preventScroll: true });
 });
 document.querySelector('#project-external').addEventListener('click', () => dialog.close());
