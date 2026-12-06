@@ -68,6 +68,8 @@
     <nav id="navigation" aria-label="Main navigation">
       <a href="#about">The studio</a>
       <a href="#services">What we do</a>
+      <a href="#results">Results</a>
+      <a href="#team">Team</a>
       <a href="#work">Our work</a>
       <a href="#reviews">Reviews</a>
       <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
@@ -370,9 +372,196 @@
       </div>
     </section>
 
+    <!-- 03 / Proven Impact — Bento Campaign Analytics -->
+    <section class="results section wrap" id="results" aria-labelledby="results-title">
+      <div class="section-label reveal"><span>03 / PROVEN IMPACT</span><span>CAMPAIGN ANALYTICS · MAY 2026</span></div>
+      <div class="section-heading reveal">
+        <h2 id="results-title">CREATIVE THAT <span class="muted-heading">PERFORMS.</span></h2>
+        <p>Real campaign delivery tracked across ad runs — turning creative attention into measurable reach.</p>
+      </div>
+
+      <div class="results-bento">
+        <!-- Bento 1: Grouped Bar Chart + Impressions Growth Line -->
+        <article class="results-card bento-chart reveal">
+          <div class="results-card-head">
+            <span class="detail-label">CAMPAIGN DELIVERY · IMPRESSIONS VS. REACH</span>
+            <div class="chart-legend" aria-label="Chart legend">
+              <span><i class="legend-swatch is-gold" aria-hidden="true"></i> Impressions</span>
+              <span><i class="legend-swatch is-reach" aria-hidden="true"></i> Reach</span>
+              <span class="chart-date">THROUGH MAY 25, 2026</span>
+            </div>
+          </div>
+
+          <div class="chart-totals">
+            <div><strong>90,302</strong><span>TOTAL IMPRESSIONS</span></div>
+            <div><strong>63,161</strong><span>TOTAL UNIQUE REACH</span></div>
+            <div><strong>6.0×</strong><span>IMPRESSIONS GROWTH</span></div>
+          </div>
+
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 560 252" class="delivery-chart" role="img" aria-label="Grouped bar chart comparing Impressions and Reach across three campaigns: Campaign 01 with 7,714 impressions and 6,310 reach, Campaign 02 with 36,367 impressions and 15,974 reach, and Campaign 03 with 46,221 impressions and 40,877 reach">
+              <!-- Gridlines & Y-Axis Labels -->
+              <line x1="46" y1="208" x2="538" y2="208" class="chart-baseline"/>
+              <line x1="46" y1="155" x2="538" y2="155" class="chart-grid"/>
+              <line x1="46" y1="102" x2="538" y2="102" class="chart-grid"/>
+              <line x1="46" y1="50" x2="538" y2="50" class="chart-grid"/>
+              <text x="38" y="212" class="chart-axis" text-anchor="end">0</text>
+              <text x="38" y="159" class="chart-axis" text-anchor="end">15K</text>
+              <text x="38" y="106" class="chart-axis" text-anchor="end">30K</text>
+              <text x="38" y="54" class="chart-axis" text-anchor="end">45K</text>
+
+              <!-- Campaign 01 -->
+              <g class="chart-group" data-campaign="0" tabindex="0" role="button" aria-label="Campaign 01: 7,714 impressions, 6,310 reach, 81.8% unique">
+                <rect x="64" y="16" width="136" height="200" class="chart-hitbox"/>
+                <rect x="72" y="181" width="54" height="27" class="chart-bar is-impressions"/>
+                <rect x="138" y="186" width="54" height="22" class="chart-bar is-reach"/>
+                <text x="99" y="162" class="chart-val is-gold" text-anchor="middle">7,714</text>
+                <text x="165" y="174" class="chart-val" text-anchor="middle">6,310</text>
+                <text x="132" y="234" class="chart-axis" text-anchor="middle">CAMPAIGN 01</text>
+              </g>
+
+              <!-- Campaign 02 -->
+              <g class="chart-group" data-campaign="1" tabindex="0" role="button" aria-label="Campaign 02: 36,367 impressions, 15,974 reach, 43.9% unique">
+                <rect x="230" y="16" width="136" height="200" class="chart-hitbox"/>
+                <rect x="238" y="80" width="54" height="128" class="chart-bar is-impressions"/>
+                <rect x="304" y="152" width="54" height="56" class="chart-bar is-reach"/>
+                <text x="265" y="65" class="chart-val is-gold" text-anchor="middle">36,367</text>
+                <text x="331" y="140" class="chart-val" text-anchor="middle">15,974</text>
+                <text x="298" y="234" class="chart-axis" text-anchor="middle">CAMPAIGN 02</text>
+              </g>
+
+              <!-- Campaign 03 -->
+              <g class="chart-group is-active" data-campaign="2" tabindex="0" role="button" aria-label="Campaign 03: 46,221 impressions, 40,877 reach, 88.4% unique">
+                <rect x="396" y="16" width="136" height="200" class="chart-hitbox"/>
+                <rect x="404" y="45" width="54" height="163" class="chart-bar is-impressions"/>
+                <rect x="470" y="64" width="54" height="144" class="chart-bar is-reach"/>
+                <text x="431" y="30" class="chart-val is-gold" text-anchor="middle">46,221</text>
+                <text x="497" y="52" class="chart-val" text-anchor="middle">40,877</text>
+                <text x="464" y="234" class="chart-axis" text-anchor="middle">CAMPAIGN 03</text>
+              </g>
+
+              <!-- Impressions trajectory polyline -->
+              <polyline points="99,181 265,80 431,45" class="chart-trajectory"/>
+              <circle cx="99" cy="181" r="4.5" class="chart-node"/>
+              <circle cx="265" cy="80" r="4.5" class="chart-node"/>
+              <circle cx="431" cy="45" r="4.5" class="chart-node"/>
+            </svg>
+          </div>
+
+          <p class="chart-readout" id="chart-readout" aria-live="polite">Peak Run · Campaign 03 — 46,221 impressions · 40,877 unique reach · 88.4% unique</p>
+        </article>
+
+        <!-- Bento 2: Cost Per Result Spotlight KPI -->
+        <article class="results-card bento-kpi reveal">
+          <span class="detail-label">AD EFFICIENCY</span>
+          <div class="kpi-hero">
+            <strong><span class="kpi-currency">₱</span>1.01</strong>
+            <span>COST PER RESULT</span>
+          </div>
+          <ul class="kpi-rows">
+            <li><span>Peak Campaign Impressions</span><strong>46,221</strong></li>
+            <li><span>Peak Campaign Reach</span><strong>40,877</strong></li>
+            <li><span>Peak Unique Reach Rate</span><strong>88.4%</strong></li>
+          </ul>
+          <p class="kpi-note">Performance-focused visuals engineered for low-cost engagement.</p>
+        </article>
+
+        <!-- Bento 3: Impressions Share Donut Chart -->
+        <article class="results-card bento-donut reveal">
+          <span class="detail-label">IMPRESSIONS SHARE BY CAMPAIGN</span>
+          <div class="donut-layout">
+            <div class="donut-wrap">
+              <svg viewBox="0 0 180 180" class="donut-chart" role="img" aria-label="Donut chart showing impressions distribution: Campaign 03 51.2%, Campaign 02 40.3%, Campaign 01 8.5%">
+                <circle cx="90" cy="90" r="66" class="donut-track"/>
+                <circle cx="90" cy="90" r="66" class="donut-seg is-c3" stroke-dasharray="209.3 414.7" stroke-dashoffset="0"/>
+                <circle cx="90" cy="90" r="66" class="donut-seg is-c2" stroke-dasharray="164.0 414.7" stroke-dashoffset="-212.3"/>
+                <circle cx="90" cy="90" r="66" class="donut-seg is-c1" stroke-dasharray="32.4 414.7" stroke-dashoffset="-379.3"/>
+              </svg>
+              <div class="donut-center">
+                <strong>90.3K</strong>
+                <span>TOTAL</span>
+              </div>
+            </div>
+            <ul class="donut-legend">
+              <li><span class="donut-dot is-c3" aria-hidden="true"></span><span><strong>Campaign 03</strong><small>46,221 · 51.2%</small></span></li>
+              <li><span class="donut-dot is-c2" aria-hidden="true"></span><span><strong>Campaign 02</strong><small>36,367 · 40.3%</small></span></li>
+              <li><span class="donut-dot is-c1" aria-hidden="true"></span><span><strong>Campaign 01</strong><small>7,714 · 8.5%</small></span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Bento 4: Reach Trajectory Line & Unique Ratio Bars -->
+        <article class="results-card bento-trend reveal">
+          <div class="results-card-head">
+            <span class="detail-label">UNIQUE REACH GROWTH · 6.5× SCALE</span>
+            <span class="trend-badge">69.9% OVERALL UNIQUE</span>
+          </div>
+          <svg viewBox="0 0 460 124" class="spark-svg" role="img" aria-label="Area line chart showing unique reach growing from 6,310 to 15,974 to 40,877">
+            <defs>
+              <linearGradient id="reach-area-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(200, 173, 120, 0.34)"/>
+                <stop offset="100%" stop-color="rgba(200, 173, 120, 0)"/>
+              </linearGradient>
+            </defs>
+            <line x1="24" y1="108" x2="436" y2="108" class="chart-baseline"/>
+            <polygon points="24,108 24,94 230,76 436,34 436,108" fill="url(#reach-area-fill)"/>
+            <polyline points="24,94 230,76 436,34" class="spark-line"/>
+            <circle cx="24" cy="94" r="4.5" class="chart-node"/>
+            <circle cx="230" cy="76" r="4.5" class="chart-node"/>
+            <circle cx="436" cy="34" r="4.5" class="chart-node"/>
+            <text x="24" y="80" class="chart-val" text-anchor="start">6,310</text>
+            <text x="230" y="62" class="chart-val" text-anchor="middle">15,974</text>
+            <text x="436" y="20" class="chart-val is-gold" text-anchor="end">40,877</text>
+          </svg>
+          <div class="ratio-bars">
+            <div class="ratio-row">
+              <div class="ratio-meta"><span>Campaign 01 · 6,310 / 7,714</span><strong>81.8%</strong></div>
+              <div class="ratio-track"><span style="width:81.8%"></span></div>
+            </div>
+            <div class="ratio-row">
+              <div class="ratio-meta"><span>Campaign 02 · 15,974 / 36,367</span><strong>43.9%</strong></div>
+              <div class="ratio-track"><span style="width:43.9%"></span></div>
+            </div>
+            <div class="ratio-row">
+              <div class="ratio-meta"><span>Campaign 03 · 40,877 / 46,221</span><strong>88.4%</strong></div>
+              <div class="ratio-track"><span style="width:88.4%"></span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / The People — Editorial Team Feature -->
+    <section class="team section" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-label reveal"><span>04 / THE PEOPLE</span><span>THE CREATIVE CORRIDOR</span></div>
+        <div class="team-feature">
+          <button type="button" class="team-frame reveal" data-preview="team-corridor" aria-label="View full size: The Creative Corridor Production team">
+            <span class="frame-corner corner-tl" aria-hidden="true"></span><span class="frame-corner corner-tr" aria-hidden="true"></span>
+            <img src="assets/media/team-corridor.webp" width="1448" height="1086" loading="lazy" alt="The Creative Corridor Production creative team gathered around a table with laptops, campaign charts, and notebooks">
+            <span class="frame-corner corner-bl" aria-hidden="true"></span><span class="frame-corner corner-br" aria-hidden="true"></span>
+            <span class="image-label">THE CORRIDOR · CALOOCAN, PH</span>
+            <span class="view-project" aria-hidden="true">↗</span>
+          </button>
+
+          <div class="team-copy reveal">
+            <h2 id="team-title">THE MINDS<br><span class="muted-heading">BEHIND THE LENS.</span></h2>
+            <p class="lead">One shared table. Every campaign starts right here.</p>
+            <p>Photographers, filmmakers, designers, hosts, and marketers collaborating side by side — turning ideas sketched in notebooks into visuals built to be seen, heard, and felt.</p>
+            <ul class="team-pillars">
+              <li><span>06</span>Creatives behind every shoot &amp; campaign</li>
+              <li><span>01</span>Shared table from strategy to final cut</li>
+              <li><span>360°</span>Photo, film, design, events &amp; marketing</li>
+            </ul>
+            <a class="text-link" href="#contact">Work with our team <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Selected Work: Filterable 12-column editorial bento showcase -->
     <section class="work section wrap" id="work" aria-labelledby="work-title">
-      <div class="section-label reveal"><span>03 / THE WORK</span><span>A LOOK THROUGH OUR LENS.</span></div>
+      <div class="section-label reveal"><span>05 / THE WORK</span><span>A LOOK THROUGH OUR LENS.</span></div>
       <div class="section-heading reveal">
         <h2 id="work-title">SELECTED <span class="muted-heading">FRAMES.</span></h2>
         <p class="sample-note">Real photography, films, live events, and graphic design<br>crafted by The Creative Corridor Production.</p>
@@ -409,20 +598,38 @@
 
     <section class="testimonials section" id="reviews" aria-labelledby="reviews-title">
       <div class="wrap">
-        <div class="section-label reveal"><span>04 / WORDS THAT MATTER</span><span>SAMPLE REVIEWS</span></div>
+        <div class="section-label reveal"><span>06 / WORDS THAT MATTER</span><span>CLIENT REVIEWS</span></div>
         <div class="section-heading reveal">
           <h2 id="reviews-title">GOOD WORK.<br><span class="muted-heading">BETTER CONNECTIONS.</span></h2>
-          <p>Great projects start with trust.<br>Sample copy for future client stories.</p>
+          <p>Great projects start with trust.<br>Real words from the clients and couples we’ve created with.</p>
         </div>
-        <div class="reviews-grid">
-          <figure class="review reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>They understood the vision and brought a fresh perspective to every detail. The result felt unmistakably us.</blockquote><figcaption><span class="review-avatar" aria-hidden="true">01</span><span>Brand collaboration<small>SAMPLE TESTIMONIAL · NOT A CLIENT REVIEW</small></span></figcaption></figure>
-          <figure class="review reveal"><span class="quote-mark" aria-hidden="true">“</span><blockquote>From planning to the final delivery, the whole process felt considered. A creative team you’d want in your corner.</blockquote><figcaption><span class="review-avatar" aria-hidden="true">02</span><span>Production partnership<small>SAMPLE TESTIMONIAL · NOT A CLIENT REVIEW</small></span></figcaption></figure>
+      </div>
+
+      <div class="reviews-marquee" id="reviews-marquee" role="region" tabindex="0" aria-label="Client testimonials carousel, drag or use arrow keys to explore">
+        <div class="reviews-track">
+          <div class="reviews-group">
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>A big thank you as well to Tim's Photography and Pitik ni Mari (TCC©) for beautifully capturing our wedding through photos and video. We truly appreciate your professionalism and the memories you helped us preserve. For anyone with upcoming events or celebrations, we highly recommend reaching out to them!</blockquote><figcaption><span class="review-avatar" aria-hidden="true">JP</span><span>Joey &amp; Abegail Pescasio<small>WEDDING PHOTO &amp; VIDEO</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Creative, trusted, and good works!</blockquote><figcaption><span class="review-avatar" aria-hidden="true">VD</span><span>Vince Divinagracia<small>CLIENT REVIEW</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Absolutely impressed with the professionalism and creativity of this advertising video for Vicentement's Glass Etching Services! Truly exceeded my expectations. Thank you, The Creative Corridor.</blockquote><figcaption><span class="review-avatar" aria-hidden="true">TC</span><span>Trophy Champs<small>ADVERTISING VIDEO · VINCENTIMENTS</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Wow na wow ang ganda po ng video, thank you sir, Sobrang naiyak ako sa tuwa....</blockquote><figcaption><span class="review-avatar" aria-hidden="true">BR</span><span>Beng M. Rellata<small>VIDEO PRODUCTION</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Good work dito 💯 thanks sa service nyo!!</blockquote><figcaption><span class="review-avatar" aria-hidden="true">AL</span><span>Anne Almacin Lapar VII<small>CLIENT REVIEW</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Wow ang Ganda....</blockquote><figcaption><span class="review-avatar" aria-hidden="true">ID</span><span>Isadora Delapena<small>CLIENT REVIEW</small></span></figcaption></figure>
+          </div>
+
+          <div class="reviews-group" aria-hidden="true">
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>A big thank you as well to Tim's Photography and Pitik ni Mari (TCC©) for beautifully capturing our wedding through photos and video. We truly appreciate your professionalism and the memories you helped us preserve. For anyone with upcoming events or celebrations, we highly recommend reaching out to them!</blockquote><figcaption><span class="review-avatar" aria-hidden="true">JP</span><span>Joey &amp; Abegail Pescasio<small>WEDDING PHOTO &amp; VIDEO</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Creative, trusted, and good works!</blockquote><figcaption><span class="review-avatar" aria-hidden="true">VD</span><span>Vince Divinagracia<small>CLIENT REVIEW</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Absolutely impressed with the professionalism and creativity of this advertising video for Vicentement's Glass Etching Services! Truly exceeded my expectations. Thank you, The Creative Corridor.</blockquote><figcaption><span class="review-avatar" aria-hidden="true">TC</span><span>Trophy Champs<small>ADVERTISING VIDEO · VINCENTIMENTS</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Wow na wow ang ganda po ng video, thank you sir, Sobrang naiyak ako sa tuwa....</blockquote><figcaption><span class="review-avatar" aria-hidden="true">BR</span><span>Beng M. Rellata<small>VIDEO PRODUCTION</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Good work dito 💯 thanks sa service nyo!!</blockquote><figcaption><span class="review-avatar" aria-hidden="true">AL</span><span>Anne Almacin Lapar VII<small>CLIENT REVIEW</small></span></figcaption></figure>
+            <figure class="review"><span class="quote-mark" aria-hidden="true">“</span><blockquote>Wow ang Ganda....</blockquote><figcaption><span class="review-avatar" aria-hidden="true">ID</span><span>Isadora Delapena<small>CLIENT REVIEW</small></span></figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="contact section wrap" id="contact" aria-labelledby="contact-title">
-      <div class="section-label reveal"><span>05 / YOUR NEXT CHAPTER</span><span>IT STARTS WITH A CONVERSATION.</span></div>
+      <div class="section-label reveal"><span>07 / YOUR NEXT CHAPTER</span><span>IT STARTS WITH A CONVERSATION.</span></div>
       <h2 class="contact-title reveal" id="contact-title">LET’S MAKE<br><span>SOMETHING MATTER.</span></h2>
       <div class="contact-grid">
         <div class="contact-details contact-details-glass reveal">

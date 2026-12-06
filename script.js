@@ -629,6 +629,16 @@ const servicePreviews = {
     fit: 'contain',
     position: 'center',
     service: 'Equipment Rental'
+  },
+  'team-corridor': {
+    title: 'The Creative Corridor Team',
+    eyebrow: '04 · THE PEOPLE',
+    image: 'assets/media/team-corridor.webp',
+    alt: 'The Creative Corridor Production creative team gathered around a table with laptops, campaign charts, and notebooks',
+    description: 'Photographers, filmmakers, designers, hosts, and marketers working under one roof in Caloocan, Philippines.',
+    fit: 'cover',
+    position: '50% 42%',
+    service: 'A little bit of everything'
   }
 };
 
@@ -761,6 +771,187 @@ dialog.addEventListener('close', () => {
   document.querySelector('#project-video').replaceChildren();
   dialog.classList.remove('is-video', 'is-vertical-video');
 });
+
+// ---------------------------------------------------------------------------
+// Results Chart Interaction & One-Shot Reveal + Reviews Reel Toggle
+// ---------------------------------------------------------------------------
+const resultsSection = document.querySelector('#results');
+if (resultsSection) {
+  if (motion.matches || !('IntersectionObserver' in window)) {
+    resultsSection.classList.add('is-in-view');
+  } else {
+    const resultsObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        resultsSection.classList.add('is-in-view');
+        resultsObserver.disconnect();
+      }
+    }, { threshold: 0.18 });
+    resultsObserver.observe(resultsSection);
+  }
+}
+
+const chartReadout = document.querySelector('#chart-readout');
+const chartGroups = [...document.querySelectorAll('.chart-group[data-campaign]')];
+const campaignDetails = [
+  'Campaign 01 — 7,714 impressions · 6,310 unique reach · 81.8% unique rate',
+  'Campaign 02 — 36,367 impressions · 15,974 unique reach · 43.9% unique rate',
+  'Peak Run · Campaign 03 — 46,221 impressions · 40,877 unique reach · 88.4% unique'
+];
+function selectCampaignBar(idx) {
+  chartGroups.forEach((group, i) => group.classList.toggle('is-active', i === idx));
+  if (chartReadout && campaignDetails[idx]) chartReadout.textContent = campaignDetails[idx];
+}
+chartGroups.forEach((group, idx) => {
+  group.addEventListener('mouseenter', () => selectCampaignBar(idx));
+  group.addEventListener('focus', () => selectCampaignBar(idx));
+  group.addEventListener('click', () => selectCampaignBar(idx));
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      selectCampaignBar(idx);
+    }
+  });
+});
+
+const reviewsMarquee = document.querySelector('#reviews-marquee');
+const reviewsTrack = reviewsMarquee?.querySelector('.reviews-track');
+const reviewsGroup = reviewsTrack?.querySelector('.reviews-group');
+if (reviewsMarquee && reviewsTrack && reviewsGroup) {
+  let loopWidth = reviewsGroup.offsetWidth;
+  let offset = 0;
+  let velocity = 0;
+  let isDown = false;
+  let axis = null;
+  let isHovered = false;
+  let isFocused = false;
+  let isVisible = true;
+  let activePointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let startOffset = 0;
+  let lastX = 0;
+  let lastTime = 0;
+  let prevFrameTime = performance.now();
+
+  const wrapOffset = v => (loopWidth > 0 ? ((v % loopWidth) + loopWidth) % loopWidth : 0);
+  const measureLoop = () => {
+    loopWidth = reviewsGroup.offsetWidth;
+    offset = wrapOffset(offset);
+  };
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(measureLoop).observe(reviewsGroup);
+  }
+  window.addEventListener('resize', measureLoop, { passive: true });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      isVisible = entries[0]?.isIntersecting ?? true;
+    }, { threshold: 0.01 }).observe(reviewsMarquee);
+  }
+
+  function stepReviews(now) {
+    const dt = Math.min(48, Math.max(0, now - prevFrameTime));
+    prevFrameTime = now;
+
+    if (!motion.matches && isVisible && !document.hidden && loopWidth > 0) {
+      if (isDown && axis === 'x') {
+        // offset updates 1:1 inside pointermove
+      } else if (Math.abs(velocity) > 0.02) {
+        offset = wrapOffset(offset - velocity * dt);
+        velocity *= Math.pow(0.92, dt / 16);
+      } else if (!isHovered && !isFocused) {
+        velocity = 0;
+        const speed = phoneLayout.matches ? 28 : 34;
+        offset = wrapOffset(offset + (speed * dt) / 1000);
+      }
+      reviewsTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    } else if (motion.matches) {
+      reviewsTrack.style.transform = '';
+    }
+
+    requestAnimationFrame(stepReviews);
+  }
+  requestAnimationFrame(stepReviews);
+
+  reviewsMarquee.addEventListener('pointerdown', e => {
+    if (motion.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    isDown = true;
+    axis = null;
+    activePointerId = e.pointerId;
+    startX = lastX = e.clientX;
+    startY = e.clientY;
+    startOffset = offset;
+    lastTime = performance.now();
+    velocity = 0;
+  });
+
+  reviewsMarquee.addEventListener('pointermove', e => {
+    if (!isDown || e.pointerId !== activePointerId) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!axis) {
+      if (Math.hypot(dx, dy) < 5) return;
+      axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      if (axis === 'y') {
+        isDown = false;
+        activePointerId = null;
+        return;
+      }
+      reviewsMarquee.classList.add('is-dragging');
+      try { reviewsMarquee.setPointerCapture(e.pointerId); } catch {}
+    }
+
+    const now = performance.now();
+    const dt = Math.max(8, now - lastTime);
+    const instantV = (e.clientX - lastX) / dt;
+    velocity = velocity * 0.4 + instantV * 0.6;
+    lastX = e.clientX;
+    lastTime = now;
+    offset = wrapOffset(startOffset - dx);
+  });
+
+  function endDrag(e) {
+    if (!isDown || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+    isDown = false;
+    axis = null;
+    reviewsMarquee.classList.remove('is-dragging');
+    velocity = Math.max(-1.6, Math.min(1.6, velocity));
+    if (activePointerId !== null) {
+      try {
+        if (reviewsMarquee.hasPointerCapture(activePointerId)) {
+          reviewsMarquee.releasePointerCapture(activePointerId);
+        }
+      } catch {}
+    }
+    activePointerId = null;
+  }
+
+  reviewsMarquee.addEventListener('pointerup', endDrag);
+  reviewsMarquee.addEventListener('pointercancel', endDrag);
+  reviewsMarquee.addEventListener('pointerenter', e => {
+    if (e.pointerType === 'mouse') isHovered = true;
+  });
+  reviewsMarquee.addEventListener('pointerleave', () => {
+    isHovered = false;
+  });
+  reviewsMarquee.addEventListener('focusin', () => { isFocused = true; });
+  reviewsMarquee.addEventListener('focusout', e => {
+    if (!reviewsMarquee.contains(e.relatedTarget)) isFocused = false;
+  });
+  reviewsMarquee.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      offset = wrapOffset(offset + 320);
+      reviewsTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      offset = wrapOffset(offset - 320);
+      reviewsTrack.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    }
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Contact form: client validation + mailto draft handoff
